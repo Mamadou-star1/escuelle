@@ -177,14 +177,14 @@ namespace consoleApp
 
         public static void BDEffacerTout()
         {
-            // delete all the users
+            // delete all the notes
             sqlite_conn.Open();
             SqliteCommand sqlite_cmd;
             sqlite_cmd = sqlite_conn.CreateCommand();
-            sqlite_cmd.CommandText = "DELETE FROM MUtilisateur";
+            sqlite_cmd.CommandText = "DELETE FROM MNote";
             sqlite_cmd.ExecuteNonQuery();
             // make a second command to erase the other table
-            sqlite_cmd.CommandText = "DELETE FROM MNote";
+            sqlite_cmd.CommandText = "DELETE FROM MUtilisateur";
             sqlite_cmd.ExecuteNonQuery();
             sqlite_conn.Close();
 
