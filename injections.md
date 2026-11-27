@@ -71,7 +71,7 @@ En complétant la requête et en ignorant le test sur le mot de passe, on rentre
 
 ### Injection avec une union
 
-Les injections précédentes mais pas de collecter de l'information. 
+Les injections précédentes ne permettent pas de collecter de l'information. 
 
 Une injection avec union permet de :
 1. exécuter une sous-requête
@@ -86,7 +86,7 @@ Les conditions:
 - il faut trouver une action SQL qui modifie la BD
 - monter une union syntaxiquement correcte
 
-Dans notre application, notre cible va être la création d'un compte.
+Dans notre application, notre cible va être la création d'un compte, mais on va prendre le temps de comprendre comment faire avant.
 ```sql
 bob', 'password') UNION SELECT (SELECT GROUP_CONCAT(sql, '; ') AS creation_statements FROM sqlite_master WHERE type = 'table' AND sql IS NOT NULL),sqlite_version(); --
 ```
@@ -94,12 +94,6 @@ bob', 'password') UNION SELECT (SELECT GROUP_CONCAT(sql, '; ') AS creation_state
 - ça me permet de voir le schéma de la base de données et donc toute sa structure pour pouvoir faire des requêtes plus précises
 - le union permet de créer un autre tuple dans le résultat de la requête d'origine et de le faire créer
 - si j'ai un moyen de voir ce résultat depuis l'application, j'ai gagné
-- ici on va simplement demander la liste des utilisateurs.
-
-
-### Attends mais il y a d'autres solutions pour ça non?
-
-- si j'ai trouvé un spot d'injection, je peux exécuter n'importe quelle commande SQL
 - je pourrais trouver une table que je vois ailleurs dans l'appli comme ici mes notes
 - monter une base de requête SQL qui permet d'exécuter une commande, prendre le résultat et créer une note avec
 - et hop je peux lire le résultat
@@ -114,15 +108,15 @@ Etant donné une commande SQL X que je veux exécuter. Dans mon exemple, j'utili
 Attaque pour la commande :
 1. je me crée un compte comme d'habitude
 2. en listant les utilisateurs, je retrouve mon **ID**, dans mon exemple on va dire que c'est 4
-3. je crée un compte avec le nom
+3. je crée un compte avec n'importe quel nom
 ```sql 
-alice','password'); INSERT INTO MNote (note, utilisateurID) VALUES((X)), ID);-- 
+bob','password'); INSERT INTO MNote (note, utilisateurID) VALUES((X)), ID);-- 
 ```
 4. concretement pour mon exemple, ça donne
 ```sql
-alice','password'); INSERT INTO MNote (note, utilisateurID) VALUES((SELECT GROUP_CONCAT(sql, '; ') AS creation_statements FROM sqlite_master WHERE type = 'table' AND sql IS NOT NULL), 4);-- 
+bob','password'); INSERT INTO MNote (note, utilisateurID) VALUES((SELECT GROUP_CONCAT(sql, '; ') AS creation_statements FROM sqlite_master WHERE type = 'table' AND sql IS NOT NULL), 4);-- 
 ```
-5. la création du compte a sans doute échoué, mais on s'en fout
-6. en se connectant sur mon compte
+5. la création du compte a peut-être échoué, mais on s'en fout
+6. en se connectant sur mon compte (celui qui a l'ID 4, pas celui que l'on vient de créer)
 7. je peux aller lire mes notes
 8. le résultat de la requête sql est dans une note
