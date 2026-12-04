@@ -118,7 +118,7 @@ class Program
         string note = Prompt.Input<string>("Merci d'entrer le texte de la note:");
         DonneesAcces.BDCreerNote(utilisateurConnecteID, note);
         Console.WriteLine("La note  a été enregistrée  ");
-    }
+    }//l
 
     private static void EffacerBD()
     {
