@@ -104,7 +104,8 @@ class Program
             Console.WriteLine("===================================== Note");
             Console.WriteLine(item.Contenu );
             Console.WriteLine();
-        }
+            Console.WriteLine(BIg brrrr);
+            }
     }
 
     private static void NouvelleNote()
